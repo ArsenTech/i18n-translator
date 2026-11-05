@@ -179,5 +179,5 @@ Thanks for making  I18N Translator better!
 [yt-url]:https://www.youtube.com/channel/UCrtH0g6NE8tW5VIEgDySYtg
 [patreon-url]:https://www.patreon.com/ArsenTech
 [github-url]: https://github.com/ArsenTech
-[website-url]: https://arsentech.github.io
+[website-url]: https://arsentech-yt.vercel.app
 [link-to-base-lang]: https://github.com/ArsenTech/i18n-translator/tree/main/public/locales/en

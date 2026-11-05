@@ -112,5 +112,5 @@ Not yet. Automatic translation providers are planned for a future release.
 [github-url]: https://github.com/ArsenTech
 [yt-url]:https://www.youtube.com/channel/UCrtH0g6NE8tW5VIEgDySYtg
 [patreon-url]:https://www.patreon.com/ArsenTech
-[website-url]: https://arsentech.github.io
+[website-url]: https://arsentech-yt.vercel.app
 [license-url]: https://github.com/ArsenTech/i18n-translator/blob/main/LICENSE

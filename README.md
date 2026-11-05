@@ -254,7 +254,7 @@ This project is distributed under the Apache-2.0 License. See [`LICENSE`][licens
 [code-of-conduct-url]: https://github.com/ArsenTech/i18n-translator/blob/main/docs/CODE_OF_CONDUCT.md
 [contributing-url]: https://github.com/ArsenTech/i18n-translator/blob/main/docs/CONTRIBUTING.md
 [changelog-url]: https://github.com/ArsenTech/i18n-translator/blob/main/CHANGELOG.md
-[website-url]: https://arsentech.github.io
+[website-url]: https://arsentech-yt.vercel.app
 [docs-url]: https://github.com/ArsenTech/i18n-translator/blob/main/docs/README.md
 [sponsors-list]: https://raw.githubusercontent.com/ArsenTech/i18n-translator/main/public/sponsors/sponsors.svg
 [sponsors-link]: https://github.com/sponsors/ArsenTech

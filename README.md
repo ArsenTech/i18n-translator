@@ -75,11 +75,11 @@ Whether you are translating a small application or maintaining a large localizat
 - 📖 Glossary Support
 - 🌍 I18N Support
 
-Future releases are planned to include automatic translation tools, transliteration, spell checking, and additional localization formats.
+Future releases will include automatic translation tools, transliteration, spell checking, and additional localization formats.
 
 ### Planned Improvements
 #### v1.0.1 (Next)
-- [ ] Decide whether translation keys should be sorted when saving
+- [ ] A toggler setting to decide whether the keys should be sorted or not. Default value is `off`
 - [ ] Decide whether translation opening functions should be cached or stay as is
   - [ ] Profile opening/parsing large translation files
   - [ ] Check whether repeated opens are actually a bottleneck

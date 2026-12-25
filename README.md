@@ -79,7 +79,10 @@ Future releases will include automatic translation tools, transliteration, spell
 
 ### Planned Improvements
 #### v1.0.1 (Next)
-- [ ] A toggler setting to decide whether the keys should be sorted or not. Default value is `off`
+- [ ] Disable automatic key sorting and verify save behavior
+- [ ] Add a setting to sort translation keys
+  - [ ] Default: Off (preserve original order)
+  - [ ] Enabled: Sort keys alphabetically
 - [ ] Decide whether translation opening functions should be cached or stay as is
   - [ ] Profile opening/parsing large translation files
   - [ ] Check whether repeated opens are actually a bottleneck
@@ -91,6 +94,7 @@ Future releases will include automatic translation tools, transliteration, spell
 - [ ] Display platform-specific keyboard shortcuts
   - [ ] macOS: `⌘`
   - [ ] Windows/Linux: `Ctrl`
+- [ ] YAML language support
 
 #### v1.1
 - [ ] Android XML enhancements

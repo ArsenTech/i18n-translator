@@ -24,6 +24,7 @@
     }
   },
   "bundle": {
+    "category": "Productivity",
     "publisher": "ArsenTech",
     "active": true,
     "targets": "all",

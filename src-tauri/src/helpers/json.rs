@@ -126,7 +126,7 @@ pub fn open(base_path: String, target_path: String) -> Result<Vec<TranslationEnt
     let mut target_map = HashMap::new();
 
     let mut keys: Vec<_> = base_map.keys().cloned().collect();
-    keys.sort();
+    // keys.sort();
 
     flatten_json(&json_base, String::new(), &mut base_map);
     flatten_json(&json_target, String::new(), &mut target_map);

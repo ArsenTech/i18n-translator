@@ -301,7 +301,7 @@ pub fn create(
 
     let base_map = parse_android_xml(&content)?;
     let mut keys: Vec<_> = base_map.keys().cloned().collect();
-    keys.sort();
+    // keys.sort();
 
     let entries: Vec<TranslationEntry> = keys
         .into_iter()

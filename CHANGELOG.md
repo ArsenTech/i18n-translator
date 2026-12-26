@@ -4,23 +4,41 @@ All notable changes of I18N Translator will be documented here.
 This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
+## [1.0.1] - 2026-12-26
+### Added
+- Optional translation key sorting in Editor Settings
+  - Preserve original key order by default
+  - Sort keys alphabetically when enabled
+  - Supported formats: JSON, Desktop XML, Android XML, and RESX
+- Window color style settings
+  - Solid colors
+  - Gradient colors
+### Improved
+- Display platform-specific keyboard shortcuts
+  - macOS: `⌘` (Command)
+  - Windows/Linux: `Ctrl`
+- Disabled automatic translation key sorting by default
+### Fixed
+- Fixed Android XML accumulating extra blank lines after repeated saves
+- Fixed key ordering inconsistencies when saving translation files
+
+[1.0.1]: https://github.com/ArsenTech/i18n-translator/releases/tag/v1.0.1
+
+---
+
 ## [1.0.0] - 2026-06-28
 > [!NOTE]
 > This is the first stable release of I18N Translator. Some greyed-out features are placeholders and will be implemented in future releases.
-
 ### Added
 - Internationalization (i18n) support across nearly every part of the application
 - Command Palette
-
 ### New Skeleton Loaders
 - Window controls
 - Command Palette
-
 ### Core Languages
 - 🇦🇲 Armenian (Հայերեն)
 - 🇷🇺 Russian (Русский)
 - 🇺🇸 English
-
 ### Changed
 - Greyed out future features until implementation
   - Android XML Settings
@@ -28,7 +46,6 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
   - Transliteration
   - Spell Checker
 - Refactored and optimized the codebase after recent changes
-
 ### Documentation
 - Added the Translation Guide
 - Updated:
@@ -36,10 +53,8 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
   - **FAQs** – Added new questions and improved existing entries
   - **Troubleshooting** – Added new troubleshooting topics and revised existing ones
   - **Installation Guide** – Reworked the installation process
-
 ### Fixed
 - Fixed a brightness UI issue
-
 ### Improved
 - Simplified the save logic
 

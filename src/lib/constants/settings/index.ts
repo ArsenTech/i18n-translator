@@ -1,5 +1,5 @@
 import { Monitor, Sun, Moon } from "lucide-react"
-import type { Color, IThemeSettings, IAppearance } from "@/lib/types/settings"
+import type { Color, IThemeSettings, IAppearance, IBackendSettings } from "@/lib/types/settings"
 
 export const DEFAULT_APPEARANCE: IAppearance = {
      theme: "system",
@@ -46,4 +46,7 @@ export const AVAILABLE_COLORS: Record<Color,{
           dark: "bg-neutral-400",
           title: "Grayscale"
      }
+}
+export const DEFAULT_BACKEND_SETTINGS: IBackendSettings = {
+     sortKeys: false
 }

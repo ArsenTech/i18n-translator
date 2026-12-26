@@ -57,3 +57,6 @@ export interface ISettingsMetadata {
      toolbars: ToolbarValues;
 }
 export type SettingsKey = keyof typeof DEFAULT_SETTINGS
+export interface IBackendSettings{
+     sortKeys: boolean
+}

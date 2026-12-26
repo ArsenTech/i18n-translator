@@ -79,22 +79,24 @@ Future releases will include automatic translation tools, transliteration, spell
 
 ### Planned Improvements
 #### v1.0.1 (Next)
-- [ ] Disable automatic key sorting and verify save behavior
+- [X] Disable automatic key sorting and verify save behavior
 - [ ] Add a setting to sort translation keys
   - [ ] Default: Off (preserve original order)
   - [ ] Enabled: Sort keys alphabetically
-- [ ] Decide whether translation opening functions should be cached or stay as is
-  - [ ] Profile opening/parsing large translation files
-  - [ ] Check whether repeated opens are actually a bottleneck
-  - [ ] If caching helps, determine invalidation strategy
-  - [ ] Account for files modified outside the application
 - [ ] Window color style
   - [ ] Solid
   - [ ] Gradient
 - [ ] Display platform-specific keyboard shortcuts
   - [ ] macOS: `⌘`
   - [ ] Windows/Linux: `Ctrl`
+
+### v1.0.2
 - [ ] YAML language support
+- [ ] Decide whether translation opening functions should be cached or stay as is
+  - [ ] Profile opening/parsing large translation files
+  - [ ] Check whether repeated opens are actually a bottleneck
+  - [ ] If caching helps, determine invalidation strategy
+  - [ ] Account for files modified outside the application
 
 #### v1.1
 - [ ] Android XML enhancements

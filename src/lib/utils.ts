@@ -1,3 +1,4 @@
+import { platform } from "@tauri-apps/plugin-os"
 import { clsx, type ClassValue } from "clsx"
 import { twMerge } from "tailwind-merge"
 
@@ -13,8 +14,11 @@ export function getErrorMessage(err: unknown){
   const fallback = stringErr.trim()==="" ? "Something went wrong" : stringErr
   return err instanceof Error ? err.message : String(err) ?? fallback
 }
-export const formatShortcut = (shortcut: string) => shortcut.split("+").map(val=>{
-  const firstChar = val[0];
-  if(!firstChar) return ""
-  return firstChar.toUpperCase()+val.slice(1)
-}).join(" + ").trim()
+export const formatShortcut = (shortcut: string) => {
+  const currPlatform = platform()
+  return shortcut.split("+").map(val=>{
+    const firstChar = val[0];
+    if(!firstChar) return ""
+    return firstChar.toUpperCase()+val.slice(1)
+  }).join(" + ").trim().replace("Meta",currPlatform==="macos" ? "\u2318" : "Ctrl")
+}

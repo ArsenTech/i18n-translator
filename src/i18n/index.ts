@@ -7,6 +7,7 @@ import { languages } from "./config";
 i18next.use(LanguageDetector).use(initReactI18next).use(Backend).init({
      returnObjects: true,
      fallbackLng: "en",
+     returnEmptyString: false,
      supportedLngs: languages.map(val=>val.code),
      interpolation: {
           escapeValue: false,

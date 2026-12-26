@@ -4,8 +4,10 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Switch } from "@/components/ui/switch";
 import { useSettings } from "@/context/settings";
 import { useAppTranslation } from "@/context/translation";
+import BackendSettings from "@/lib/store/settings";
+import { IBackendSettings } from "@/lib/types/settings";
 import { Edit, Languages } from "lucide-react";
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 const LangSelector = lazy(()=>import("@/components/fields/lang-selector"))
@@ -16,6 +18,14 @@ export default function EditorSettings(){
      })
      const {updateLangs} = useAppTranslation()
      const {settings, setSettings} = useSettings()
+     const [sortKeys, setSortKeys] = useState(false);
+     useEffect(()=>{
+          BackendSettings.getSettingsByKey("sortKeys").then(val=>setSortKeys(val ?? false))
+     },[])
+     const updateSortKeys = async(value: IBackendSettings["sortKeys"]) => {
+          await BackendSettings.setSettingsbyKey("sortKeys",value);
+          setSortKeys(value ?? false)
+     }
      return (
           <div className="space-y-2">
                <SettingsItem
@@ -88,6 +98,17 @@ export default function EditorSettings(){
                               onCheckedChange={checked =>
                                    setSettings({ autoDetectBaseLang: checked })
                               }
+                         />
+                    </SettingsOption>
+                    <SettingsOption
+                         title={t("sort-keys.title")}
+                         description={t("sort-keys.desc")}
+                         id="sort-keys"
+                    >
+                         <Switch
+                              id="sort-keys"
+                              checked={sortKeys}
+                              onCheckedChange={checked=>updateSortKeys(checked)}
                          />
                     </SettingsOption>
                </SettingsItem>

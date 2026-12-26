@@ -6,6 +6,7 @@ import { lazy, Suspense } from "react";
 import { Skeleton } from "../ui/skeleton";
 import { useTranslation } from "react-i18next";
 import { useEditor } from "@/context/editor";
+import { useCtrlView } from "@/hooks/use-kbd-shortcuts";
 
 const AboutPopup = lazy(()=>import("@/popups/about"));
 const SettingsPopup = lazy(()=>import("@/popups/settings"));
@@ -19,6 +20,7 @@ export default function LogoDropdown({title}: LogoDropdownProps){
           keyPrefix: "logo-dropdown"
      })
      const {setOpenCommand} = useEditor()
+     const ctrlKey = useCtrlView()
      return (
           <DropdownMenu modal={false}>
                <DropdownMenuTrigger>
@@ -56,7 +58,7 @@ export default function LogoDropdown({title}: LogoDropdownProps){
                          <DropdownMenuItem onClick={()=>setOpenCommand(true)}>
                               <Command className="text-muted-foreground"/>
                               {t("open-commands")}
-                              <DropdownMenuShortcut>Ctrl+Enter</DropdownMenuShortcut>
+                              <DropdownMenuShortcut>{ctrlKey}+Enter</DropdownMenuShortcut>
                          </DropdownMenuItem>
                     </Suspense>
                     <DropdownMenuSeparator/>

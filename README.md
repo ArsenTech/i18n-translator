@@ -80,15 +80,17 @@ Future releases will include automatic translation tools, transliteration, spell
 ### Planned Improvements
 #### v1.0.1 (Next)
 - [X] Disable automatic key sorting and verify save behavior
-- [ ] Add a setting to sort translation keys
-  - [ ] Default: Off (preserve original order)
-  - [ ] Enabled: Sort keys alphabetically
-- [ ] Window color style
-  - [ ] Solid
-  - [ ] Gradient
-- [ ] Display platform-specific keyboard shortcuts
-  - [ ] macOS: `⌘`
-  - [ ] Windows/Linux: `Ctrl`
+- [x] Add optional translation key sorting
+  - [x] Preserve original key order by default
+  - [x] Sort keys alphabetically when enabled
+  - [x] Support JSON, Desktop XML, Android XML, and RESX
+  - [x] Fix Android XML newline accumulation
+- [X] Window color style
+  - [X] Solid
+  - [X] Gradient
+- [X] Display platform-specific keyboard shortcuts
+  - [X] macOS: `\u2318`
+  - [X] Windows/Linux: `Ctrl`
 
 ### v1.0.2
 - [ ] YAML language support

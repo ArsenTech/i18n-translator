@@ -1,6 +1,8 @@
 use serde::{Deserialize, Serialize};
 use specta::Type;
 
+pub mod settings;
+
 #[derive(Serialize, Deserialize, Type, Debug, Clone, Copy, PartialEq, Eq, Hash)]
 #[serde(rename_all = "lowercase")]
 pub enum TranslationFormat {
@@ -24,5 +26,5 @@ pub enum FileType {
     DesktopXml,
     AndroidXml,
     Resx,
-    Xliff
+    Xliff,
 }

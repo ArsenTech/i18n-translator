@@ -1,5 +1,6 @@
 import { Command, CommandEmpty, CommandGroup, CommandInput, CommandList, CommandSeparator } from "@/components/ui/command"
 import { Skeleton } from "@/components/ui/skeleton"
+import { useCtrlView } from "@/hooks/use-kbd-shortcuts"
 import { getFileActions, getEditActions, getTranslationActions, getViewActions } from "@/lib/helpers/commands"
 import { Popup } from "@/lib/types/string-unions"
 import { lazy, Suspense } from "react"
@@ -14,6 +15,7 @@ export default function CommandsContent({openPopup}: CommandsContentProps){
      const {t} = useTranslation("translation",{
           keyPrefix: "command-popup"
      })
+     const ctrlKey = useCtrlView()
      return (
           <Command>
                <CommandInput placeholder={t("search")} />
@@ -25,7 +27,7 @@ export default function CommandsContent({openPopup}: CommandsContentProps){
                               {Array.from({length: 5}).map((_,i)=><Skeleton className="h-8 w-full" key={`file-${i+1}-loader`}/>)}
                               </>
                          )}>
-                              {getFileActions(t).map((data,i)=>(
+                              {getFileActions(t, ctrlKey).map((data,i)=>(
                                    <CommandsPopupItem
                                         key={`file-${i+1}`}
                                         data={data}

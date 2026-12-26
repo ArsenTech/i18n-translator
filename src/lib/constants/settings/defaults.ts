@@ -16,7 +16,8 @@ export const DEFAULT_SETTINGS = {
           xliffAutoDetect: true,
           xliffPreserveMeta: true,
           preserveEmpty: true,
-          autoDetectBaseLang: true
+          autoDetectBaseLang: true,
+          titlebarStyle: "gradient"
      },
      "auto-translation-settings": {
           geminiApi: "",

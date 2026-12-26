@@ -1,30 +1,30 @@
+use indexmap::IndexMap;
 use quick_xml::{
     events::{BytesDecl, BytesEnd, BytesStart, BytesText, Event},
     Reader, Writer,
 };
-use std::{
-    collections::{BTreeMap, HashMap},
-    fs,
-    path::Path,
-};
+use std::{fs, path::Path};
 
 use crate::{
-    helpers::{open_xml_with_callback, save_xml_with_callback},
-    types::structs::{CreateTranslationResult, TranslationEntry},
+    helpers::{open_xml_with_callback, save_xml_with_callback, settings::get_settings_as_bool},
+    types::{
+        enums::settings::SettingKeyBool,
+        structs::{CreateTranslationResult, TranslationEntry},
+    },
 };
 
 enum XmlNode {
     Text(String),
-    Children(BTreeMap<String, XmlNode>),
+    Children(IndexMap<String, XmlNode>),
 }
 
-fn parse_xml(content: &str) -> Result<HashMap<String, String>, String> {
+fn parse_xml(content: &str) -> Result<IndexMap<String, String>, String> {
     let mut reader = Reader::from_str(content.trim_start_matches('\u{FEFF}'));
     reader.config_mut().trim_text(true);
 
     let mut buf = Vec::new();
     let mut stack: Vec<String> = Vec::new();
-    let mut map = HashMap::new();
+    let mut map = IndexMap::new();
 
     loop {
         match reader
@@ -65,7 +65,7 @@ fn parse_xml(content: &str) -> Result<HashMap<String, String>, String> {
 
                     map.entry(key)
                         .and_modify(|value| value.push_str(&entity))
-                        .or_insert(entity);
+                        .or_insert(entity.to_owned());
                 }
             }
             Event::CData(e) => {
@@ -95,7 +95,7 @@ fn parse_xml(content: &str) -> Result<HashMap<String, String>, String> {
     Ok(map)
 }
 
-fn insert_node(root: &mut BTreeMap<String, XmlNode>, parts: &[&str], value: String) {
+fn insert_node(root: &mut IndexMap<String, XmlNode>, parts: &[&str], value: String) {
     if parts.len() == 1 {
         root.insert(parts[0].to_string(), XmlNode::Text(value));
         return;
@@ -103,7 +103,7 @@ fn insert_node(root: &mut BTreeMap<String, XmlNode>, parts: &[&str], value: Stri
 
     let entry = root
         .entry(parts[0].to_string())
-        .or_insert_with(|| XmlNode::Children(BTreeMap::new()));
+        .or_insert_with(|| XmlNode::Children(IndexMap::new()));
 
     if let XmlNode::Children(children) = entry {
         insert_node(children, &parts[1..], value);
@@ -146,7 +146,7 @@ fn write_node(writer: &mut Writer<Vec<u8>>, name: &str, node: &XmlNode) -> Resul
 }
 
 fn build_xml(entries: &[TranslationEntry]) -> Result<String, String> {
-    let mut root = BTreeMap::new();
+    let mut root = IndexMap::new();
 
     for entry in entries {
         let parts: Vec<&str> = entry.key_name.split('.').collect();
@@ -172,6 +172,7 @@ fn build_xml(entries: &[TranslationEntry]) -> Result<String, String> {
 }
 
 pub fn create(
+    app: &tauri::AppHandle,
     base_path: String,
     target_language_code: String,
 ) -> Result<CreateTranslationResult, String> {
@@ -185,8 +186,11 @@ pub fn create(
     }
 
     let base_map = parse_xml(&content)?;
+
     let mut keys: Vec<_> = base_map.keys().cloned().collect();
-    // keys.sort();
+    if get_settings_as_bool(app, SettingKeyBool::SortKeys)? {
+        keys.sort();
+    }
 
     let entries: Vec<TranslationEntry> = keys
         .into_iter()
@@ -206,8 +210,12 @@ pub fn create(
         target_path: target_file.to_string_lossy().to_string(),
     })
 }
-pub fn open(base_path: String, target_path: String) -> Result<Vec<TranslationEntry>, String> {
-    open_xml_with_callback(base_path, target_path, |c| parse_xml(c))
+pub fn open(
+    app: &tauri::AppHandle,
+    base_path: String,
+    target_path: String,
+) -> Result<Vec<TranslationEntry>, String> {
+    open_xml_with_callback(app, base_path, target_path, |c| parse_xml(c))
 }
 pub fn save(target_path: String, entries: Vec<TranslationEntry>) -> Result<(), String> {
     save_xml_with_callback(target_path, entries, None, None, |o| build_xml(&o.entries))

@@ -4,6 +4,7 @@ import ViewActions from "@/actions/view";
 import { useGlossary } from "@/context/glossary";
 import { useEditor } from "@/context/editor";
 import { useTranslation } from "react-i18next";
+import { useCtrlView } from "@/hooks/use-kbd-shortcuts";
 
 export default function ViewMenu(){
      const {t} = useTranslation("menubar",{
@@ -12,6 +13,7 @@ export default function ViewMenu(){
      const {setOpen: setOpenTree} = useTreeSidebar()
      const {setOpen: setOpenGlossary} = useGlossary()
      const {setMissingOnly} = useEditor()
+     const ctrlKey = useCtrlView()
      return (
           <MenubarMenu>
                <MenubarTrigger className="tracking-tight">{t("title")}</MenubarTrigger>
@@ -29,15 +31,15 @@ export default function ViewMenu(){
                          <MenubarSubContent>
                               <MenubarItem onClick={ViewActions.zoomIn}>
                                    {t("zoom.in")}
-                                   <MenubarShortcut>Ctrl+Plus</MenubarShortcut>
+                                   <MenubarShortcut>{ctrlKey}+Plus</MenubarShortcut>
                               </MenubarItem>
                               <MenubarItem onClick={ViewActions.zoomOut}>
                                    {t("zoom.out")}
-                                   <MenubarShortcut>Ctrl+Minus</MenubarShortcut>
+                                   <MenubarShortcut>{ctrlKey}+Minus</MenubarShortcut>
                               </MenubarItem>
                               <MenubarItem onClick={ViewActions.resetZoom}>
                                    {t("zoom.reset")}
-                                   <MenubarShortcut>Ctrl+0</MenubarShortcut>
+                                   <MenubarShortcut>{ctrlKey}+0</MenubarShortcut>
                               </MenubarItem>
                          </MenubarSubContent>
                     </MenubarSub>

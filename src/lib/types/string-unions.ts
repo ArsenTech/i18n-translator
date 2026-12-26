@@ -1,3 +1,5 @@
+import { ALL_TITLEBAR_STYLES } from "../constants/items";
+
 export type GlossaryTogglerType = "all" | "few";
 export type GlossaryFilterType =
   | "all"
@@ -30,3 +32,4 @@ export type Popup =
   | "updater"
   | "about"
   | null
+export type TitlebarStyle = typeof ALL_TITLEBAR_STYLES[number]

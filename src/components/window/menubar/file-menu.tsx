@@ -9,6 +9,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { useSettings } from "@/context/settings";
 import { useTranslation } from "react-i18next";
 import useDialogFilters from "@/hooks/use-dialog-filter";
+import { useCtrlView } from "@/hooks/use-kbd-shortcuts";
 
 const RecentTranslationsMenu = lazy(()=>import("./recent-translations"));
 const NewTranslationPopup = lazy(()=>import("@/popups/new-translation"));
@@ -52,6 +53,7 @@ export default function FileMenu(){
                setIsSaving(false)
           }
      }
+     const ctrlKey = useCtrlView()
      return (
           <MenubarMenu>
                <MenubarTrigger className="tracking-tight">{t("title")}</MenubarTrigger>
@@ -97,11 +99,11 @@ export default function FileMenu(){
                     <MenubarGroup>
                          <MenubarItem disabled={isSaving} onClick={()=>save("save-all")}>
                               {t("save")}
-                              <MenubarShortcut>Ctrl+S</MenubarShortcut>
+                              <MenubarShortcut>{ctrlKey}+S</MenubarShortcut>
                          </MenubarItem>
                          <MenubarItem disabled={isSaving} onClick={()=>save("save-as")}>
                               {t("save-as")}
-                              <MenubarShortcut>Ctrl+Shift+S</MenubarShortcut>
+                              <MenubarShortcut>{ctrlKey}+Shift+S</MenubarShortcut>
                          </MenubarItem>
                     </MenubarGroup>
                     <MenubarSeparator/>

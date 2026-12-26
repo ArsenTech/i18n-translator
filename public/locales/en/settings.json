@@ -95,6 +95,14 @@
                     "title": "Compact Toolbar",
                     "desc": "Show smaller buttons instead in the toolbar"
                }
+          },
+          "titlebar-style": {
+               "title": "Titlebar style",
+               "desc": "Windows titlebar color style",
+               "types": {
+                    "solid": "Solid color",
+                    "gradient": "Gradient"
+               }
           }
      },
      "file-format": {
@@ -110,7 +118,7 @@
                "title": "Default format for new Translation",
                "desc": "Default initial translation format"
           },
-     "android-xml": {
+          "android-xml": {
                "title": "Android XML",
                "translatable-state": {
                     "title": "Default Translatable State",
@@ -158,6 +166,10 @@
           "auto-detect-base": {
                "title": "Auto-detect base language",
                "desc": "Automatically detect the base language from the selected file path when possible"
+          },
+          "sort-keys": {
+               "title": "Sort Keys",
+               "desc": "Sort translation keys alphabetically"
           },
           "default-lang": {
                "title": "Default Editor Language",

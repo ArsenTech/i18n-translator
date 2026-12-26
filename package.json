@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "tauri": "tauri",
     "sponsors": "sponsorkit",
-    "i18n:missing-keys": "tsx scripts/missing-keys.ts"
+    "i18n:missing-keys": "tsx scripts/missing-keys.ts",
+    "i18n:sync-keys-with-base": "tsx scripts/sync-keys-with-base.ts"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.2.8",
@@ -20,6 +21,7 @@
     "@tauri-apps/plugin-dialog": "^2.7.1",
     "@tauri-apps/plugin-fs": "^2.5.1",
     "@tauri-apps/plugin-opener": "^2.5.4",
+    "@tauri-apps/plugin-os": "^2.4.0",
     "@tauri-apps/plugin-process": "^2.3.1",
     "@tauri-apps/plugin-store": "^2.4.3",
     "@tauri-apps/plugin-updater": "^2.10.1",

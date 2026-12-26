@@ -5,6 +5,7 @@ import { lazy, Suspense } from "react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useEditor } from "@/context/editor";
 import { useTranslation } from "react-i18next";
+import { useCtrlView } from "@/hooks/use-kbd-shortcuts";
 
 const ReplaceTranslationPopup = lazy(()=>import("@/popups/replace-translation"));
 const BatchRenameKeysPopup = lazy(()=>import("@/popups/batch-rename-keys"));
@@ -18,6 +19,7 @@ export default function EditMenu(){
      const {t: validationTxt} = useTranslation("validation")
      const {inputRef, setSelectedKeys} = useEditor()
      const {table} = useAppTranslation()
+     const ctrlKey = useCtrlView()
      return (
           <MenubarMenu>
                <MenubarTrigger className="tracking-tight">{t("title")}</MenubarTrigger>
@@ -25,11 +27,11 @@ export default function EditMenu(){
                     <MenubarGroup>
                          <MenubarItem onClick={EditActions.undo}>
                               {t("undo")}
-                              <MenubarShortcut>Ctrl+Z</MenubarShortcut>
+                              <MenubarShortcut>{ctrlKey}+Z</MenubarShortcut>
                          </MenubarItem>
                          <MenubarItem onClick={EditActions.redo}>
                               {t("redo")}
-                              <MenubarShortcut>Ctrl+Y</MenubarShortcut>
+                              <MenubarShortcut>{ctrlKey}+Y</MenubarShortcut>
                          </MenubarItem>
                     </MenubarGroup>
                     <MenubarSeparator />
@@ -71,19 +73,19 @@ export default function EditMenu(){
                     <MenubarGroup>
                          <MenubarItem onClick={()=>EditActions.cut(inputRef.current, validationTxt)}>
                               {t("cut")}
-                              <MenubarShortcut>Ctrl+X</MenubarShortcut>
+                              <MenubarShortcut>{ctrlKey}+X</MenubarShortcut>
                          </MenubarItem>
                          <MenubarItem onClick={()=>EditActions.copy(inputRef.current, validationTxt)}>
                               {t("copy")}
-                              <MenubarShortcut>Ctrl+C</MenubarShortcut>
+                              <MenubarShortcut>{ctrlKey}+C</MenubarShortcut>
                          </MenubarItem>
                          <MenubarItem onClick={()=>EditActions.paste(inputRef.current, validationTxt)}>
                               {t("paste")}
-                              <MenubarShortcut>Ctrl+V</MenubarShortcut>
+                              <MenubarShortcut>{ctrlKey}+V</MenubarShortcut>
                          </MenubarItem>
                          <MenubarItem onClick={()=>EditActions.selectAll(table, setSelectedKeys)}>
                               {t("select-all")}
-                              <MenubarShortcut>Ctrl+A</MenubarShortcut>
+                              <MenubarShortcut>{ctrlKey}+A</MenubarShortcut>
                          </MenubarItem>
                     </MenubarGroup>
                </MenubarContent>

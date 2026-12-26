@@ -19,5 +19,6 @@ export const FILE_FORMATS: TranslationFormat[] = [
      TranslationFormat.Resx,
      TranslationFormat.Xliff,
 ]
-export const AVAILABLE_SHORTCUTS = ["ctrl++","ctrl+-","ctrl+0","ctrl+s","ctrl+shift+s","ctrl+a","esc","ctrl+enter"] as const
-export const ALL_SHORTCUTS = [...AVAILABLE_SHORTCUTS,"alt+f4","ctrl+z","ctrl+y","ctrl+x","ctrl+c","ctrl+v"] as const
+export const AVAILABLE_SHORTCUTS = ["meta++","meta+-","meta+0","meta+s","meta+shift+s","meta+a","esc","meta+enter"] as const
+export const ALL_SHORTCUTS = [...AVAILABLE_SHORTCUTS,"alt+f4","meta+z","meta+y","meta+x","meta+c","meta+v"] as const
+export const ALL_TITLEBAR_STYLES = ["solid", "gradient"] as const

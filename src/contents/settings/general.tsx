@@ -7,10 +7,13 @@ import { lazy, Suspense } from "react";
 import { useSettings } from "@/context/settings";
 import { BrightnessSliderLoader } from "@/loaders/fields";
 import { useTranslation } from "react-i18next";
+import { TitlebarStyle } from "@/lib/types/string-unions";
+import { ALL_TITLEBAR_STYLES } from "@/lib/constants/items";
 
 const ThemeToggler = lazy(()=>import("@/components/themes"));
 const LanguageSwitcher = lazy(()=>import("@/i18n/lang-selector"));
 const BrightnessSlider = lazy(()=>import("@/components/fields/brightness-slider"));
+const SelectorField = lazy(()=>import("@/components/fields/selector"))
 
 export default function GeneralSettings(){
      const {t} = useTranslation("settings",{
@@ -49,6 +52,23 @@ export default function GeneralSettings(){
                               checked={settings.compactToolbar}
                               onCheckedChange={checked=>setSettings({compactToolbar: checked})}
                          />
+                    </SettingsOption>
+                    <SettingsOption
+                         title={t("titlebar-style.title")}
+                         description={t("titlebar-style.desc")}
+                         id="titlebar-style"
+                    >
+                         <Suspense fallback={<Skeleton className="h-8 w-full max-w-32"/>}>
+                              <SelectorField
+                                   name="titlebar-style"
+                                   items={ALL_TITLEBAR_STYLES.map(style=>({
+                                        value: style,
+                                        label: t(`titlebar-style.types.${style}`)
+                                   }))}
+                                   value={settings.titlebarStyle}
+                                   onChange={val=>setSettings({titlebarStyle: val as TitlebarStyle})}
+                              />
+                         </Suspense>
                     </SettingsOption>
                </SettingsItem>
                <SettingsItem

@@ -1,3 +1,4 @@
+use indexmap::IndexMap;
 use quick_xml::{
     events::{BytesEnd, BytesStart, BytesText, Event},
     Reader, Writer, XmlVersion,
@@ -9,16 +10,22 @@ use std::{
 };
 
 use crate::{
-    helpers::{open_xml_with_callback, save_xml_with_callback},
-    types::structs::{CreateTranslationResult, TranslationEntry},
+    helpers::{
+        open_xml_with_callback, save_xml_with_callback, settings::get_settings_as_bool,
+        sort_xml_elements,
+    },
+    types::{
+        enums::settings::SettingKeyBool,
+        structs::{CreateTranslationResult, TranslationEntry},
+    },
 };
 
-fn parse_resx(content: &str) -> Result<HashMap<String, String>, String> {
+fn parse_resx(content: &str) -> Result<IndexMap<String, String>, String> {
     let mut reader = Reader::from_str(content.trim_start_matches('\u{FEFF}'));
     reader.config_mut().trim_text(true);
 
     let mut buf = Vec::new();
-    let mut map = HashMap::new();
+    let mut map = IndexMap::new();
 
     let mut current_key: Option<String> = None;
     let mut inside_value = false;
@@ -79,7 +86,11 @@ fn parse_resx(content: &str) -> Result<HashMap<String, String>, String> {
     Ok(map)
 }
 
-fn upsert_resx(content: &str, entries: &[TranslationEntry]) -> Result<String, String> {
+fn upsert_resx(
+    content: &str,
+    entries: &[TranslationEntry],
+    sort_keys: bool,
+) -> Result<String, String> {
     let lookup: HashMap<&str, &str> = entries
         .iter()
         .map(|e| (e.key_name.as_str(), e.translation_string.as_str()))
@@ -219,10 +230,13 @@ fn upsert_resx(content: &str, entries: &[TranslationEntry]) -> Result<String, St
 
         buf.clear();
     }
-    String::from_utf8(writer.into_inner()).map_err(|e| e.to_string())
+
+    let xml = String::from_utf8(writer.into_inner()).map_err(|e| e.to_string())?;
+    sort_xml_elements(&xml, "data", entries, sort_keys)
 }
 
 pub fn create(
+    app: &tauri::AppHandle,
     base_path: String,
     target_language_code: String,
 ) -> Result<CreateTranslationResult, String> {
@@ -236,8 +250,12 @@ pub fn create(
     }
 
     let base_map = parse_resx(&content)?;
+
+    let sort_keys = get_settings_as_bool(app, SettingKeyBool::SortKeys)?;
     let mut keys: Vec<_> = base_map.keys().cloned().collect();
-    // keys.sort();
+    if sort_keys {
+        keys.sort();
+    }
 
     let entries: Vec<TranslationEntry> = keys
         .into_iter()
@@ -250,18 +268,28 @@ pub fn create(
         })
         .collect();
 
-    fs::write(&target_file, upsert_resx(&content, &entries)?).map_err(|e| e.to_string())?;
+    fs::write(&target_file, upsert_resx(&content, &entries, sort_keys)?)
+        .map_err(|e| e.to_string())?;
 
     Ok(CreateTranslationResult {
         entries,
         target_path: target_file.to_string_lossy().to_string(),
     })
 }
-pub fn open(base_path: String, target_path: String) -> Result<Vec<TranslationEntry>, String> {
-    open_xml_with_callback(base_path, target_path, |c| parse_resx(c))
+pub fn open(
+    app: &tauri::AppHandle,
+    base_path: String,
+    target_path: String,
+) -> Result<Vec<TranslationEntry>, String> {
+    open_xml_with_callback(app, base_path, target_path, |c| parse_resx(c))
 }
-pub fn save(target_path: String, entries: Vec<TranslationEntry>) -> Result<(), String> {
+pub fn save(
+    app: &tauri::AppHandle,
+    target_path: String,
+    entries: Vec<TranslationEntry>,
+) -> Result<(), String> {
+    let sort_keys = get_settings_as_bool(app, SettingKeyBool::SortKeys)?;
     save_xml_with_callback(target_path, entries, None, None, |o| {
-        upsert_resx(&o.content, &o.entries)
+        upsert_resx(&o.content, &o.entries, sort_keys)
     })
 }

@@ -5,10 +5,10 @@ import { toast } from "sonner"
 import { ShortcutsType } from "../types/shortcuts"
 
 export const KBD_SHORTCUTS: ShortcutsType = {
-     "ctrl++": _ => ViewActions.zoomIn(),
-     "ctrl+-": _ => ViewActions.zoomOut(),
-     "ctrl+0": _ => ViewActions.resetZoom(),
-     "ctrl+s": ({table, targetPath, setIsDirty, langs, settings, t}) => FileActions.saveAll({
+     "meta++": _ => ViewActions.zoomIn(),
+     "meta+-": _ => ViewActions.zoomOut(),
+     "meta+0": _ => ViewActions.resetZoom(),
+     "meta+s": ({table, targetPath, setIsDirty, langs, settings, t}) => FileActions.saveAll({
           table, targetPath, langs,
           preserveTranslations: settings.preserveEmpty,
           preserveMetadata: settings.xliffPreserveMeta
@@ -21,7 +21,7 @@ export const KBD_SHORTCUTS: ShortcutsType = {
                setIsDirty(false)
           }
      }),
-     "ctrl+shift+s": ({table, setIsDirty, langs, settings, t, filters}) => FileActions.saveAs({
+     "meta+shift+s": ({table, setIsDirty, langs, settings, t, filters}) => FileActions.saveAs({
           table, langs, filters,
           preserveTranslations: settings.preserveEmpty,
           preserveMetadata: settings.xliffPreserveMeta
@@ -34,7 +34,7 @@ export const KBD_SHORTCUTS: ShortcutsType = {
                setIsDirty(false)
           }
      }),
-     "ctrl+a": ({setSelectedKeys, table}) => EditActions.selectAll(table,setSelectedKeys),
+     "meta+a": ({setSelectedKeys, table}) => EditActions.selectAll(table,setSelectedKeys),
      "esc": ({setSelectedKeys}) => EditActions.clearSelection(setSelectedKeys),
-     "ctrl+enter": ({setOpenCommand}) => setOpenCommand(true)
+     "meta+enter": ({setOpenCommand}) => setOpenCommand(true)
 }

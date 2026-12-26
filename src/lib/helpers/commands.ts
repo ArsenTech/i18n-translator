@@ -18,7 +18,8 @@ import { TFunction } from "i18next";
 import { CommandAction } from "../types/data";
 
 export const getFileActions = (
-  t: TFunction<"translation", "command-popup">
+  t: TFunction<"translation", "command-popup">,
+  ctrlKey: "\u2318" | "Ctrl" = "Ctrl"
 ): CommandAction[] => [
   {
     popup: "new",
@@ -38,13 +39,13 @@ export const getFileActions = (
   {
     label: t("file.save"),
     Icon: SaveAll,
-    shortcut: "Ctrl+S",
+    shortcut: `${ctrlKey}+S`,
     saveType: "save-all"
   },
   {
     label: t("file.save-as"),
     Icon: Save,
-    shortcut: "Ctrl+Shift+S",
+    shortcut: `${ctrlKey}+Shift+S`,
     saveType: "save-as"
   },
 ];

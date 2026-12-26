@@ -6,6 +6,7 @@ import { AvailableShortcuts } from "@/lib/types/shortcuts";
 import { useCallback, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import useDialogFilters from "./use-dialog-filter";
+import { platform } from "@tauri-apps/plugin-os";
 
 export default function useKeyboardShortcuts(){
      const {t} = useTranslation("validation")
@@ -16,7 +17,7 @@ export default function useKeyboardShortcuts(){
      const handleExecuteShortcut = useCallback((event: KeyboardEvent) => {
           const key = event.key==="Escape" ? "esc" : event.key.toLowerCase()
           const parts: string[] = []
-          if (event.ctrlKey) parts.push("ctrl")
+          if (event.ctrlKey || event.metaKey) parts.push("meta")
           if (event.shiftKey) parts.push("shift")
           if (event.altKey) parts.push("alt")
           parts.push(key)
@@ -41,4 +42,9 @@ export default function useKeyboardShortcuts(){
                window.removeEventListener("keydown", handleExecuteShortcut);
           };
      }, [handleExecuteShortcut]);
+}
+
+export function useCtrlView(){
+     const currPlatform = platform()
+     return currPlatform==="macos" ? "\u2318" : "Ctrl"
 }

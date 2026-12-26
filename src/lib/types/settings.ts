@@ -1,6 +1,6 @@
 import type { LucideIcon } from "lucide-react";
 import { COLORS } from "../constants/colors";
-import { GlossaryTogglerType } from "./string-unions";
+import { GlossaryTogglerType, TitlebarStyle } from "./string-unions";
 import { TranslationFormat } from "./enums";
 import { DEFAULT_SETTINGS } from "../constants/settings/defaults";
 
@@ -21,7 +21,8 @@ export interface ISettings{
      xliffAutoDetect: boolean,
      xliffPreserveMeta: boolean,
      preserveEmpty: boolean,
-     autoDetectBaseLang: boolean
+     autoDetectBaseLang: boolean,
+     titlebarStyle: TitlebarStyle
 }
 export interface IAppearance{
      theme: Theme,

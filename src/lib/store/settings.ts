@@ -1,15 +1,9 @@
 import { LazyStore } from '@tauri-apps/plugin-store';
-import { DEFAULT_BACKEND_SETTINGS } from '@/lib/constants/settings';
 import { toast } from 'sonner';
 import { IBackendSettings } from '../types/settings';
 import { getErrorMessage } from '../utils';
 
-const store = new LazyStore('settings.json',{
-     autoSave: true,
-     defaults: DEFAULT_BACKEND_SETTINGS as unknown as {
-          [key: string]: unknown
-     }
-});
+const store = new LazyStore('settings.json');
 
 export default class BackendSettings{
      public static async getSettingsBySection<S extends keyof IBackendSettings,K extends keyof IBackendSettings[S]>(
@@ -34,6 +28,7 @@ export default class BackendSettings{
                     ...current,
                     [key]: value,
                });
+               await store.save()
           } catch(err){
                toast.error("Failed to save settings",{
                     description: getErrorMessage(err)
@@ -46,8 +41,8 @@ export default class BackendSettings{
      }
      public static async setSettingsbyKey<K extends keyof IBackendSettings>(key: K,value: IBackendSettings[K]) {
           try{
-               const current = await store.get<IBackendSettings[K]>(key)
-               await store.set(key,!value ? current : value);
+               await store.set(key,value);
+               await store.save()
           } catch(err){
                toast.error("Failed to save settings",{
                     description: getErrorMessage(err)

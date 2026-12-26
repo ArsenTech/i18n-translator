@@ -4,8 +4,11 @@ use std::fs;
 use std::path::Path;
 
 use crate::{
-    helpers::process,
-    types::structs::{CreateTranslationResult, TranslationEntry},
+    helpers::{process, settings::get_settings_as_bool},
+    types::{
+        enums::settings::SettingKeyBool,
+        structs::{CreateTranslationResult, TranslationEntry},
+    },
 };
 
 fn parse_json(content: &str) -> Result<Value, serde_json::Error> {
@@ -50,8 +53,28 @@ fn build_json(entries: &[TranslationEntry]) -> Value {
     }
     Value::Object(root)
 }
+fn flatten_json_ordered(value: &Value, prefix: String, entries: &mut Vec<(String, String)>) {
+    match value {
+        Value::Object(obj) => {
+            for (key, value) in obj {
+                let full_key = if prefix.is_empty() {
+                    key.clone()
+                } else {
+                    format!("{}.{}", prefix, key)
+                };
+
+                flatten_json_ordered(value, full_key, entries);
+            }
+        }
+        Value::String(text) => {
+            entries.push((prefix, text.clone()));
+        }
+        _ => {}
+    }
+}
 
 pub fn create(
+    app: &tauri::AppHandle,
     base_path: String,
     target_language_code: String,
 ) -> Result<CreateTranslationResult, String> {
@@ -77,7 +100,12 @@ pub fn create(
     let json = parse_json(&content).map_err(|e| e.to_string())?;
     let mut entries = Vec::new();
     let mut line_number = 1;
-    let translated_json = process(&json, String::new(), &mut entries, &mut line_number);
+    let mut translated_json = process(&json, String::new(), &mut entries, &mut line_number);
+
+    if get_settings_as_bool(app, SettingKeyBool::SortKeys)? {
+        entries.sort_by(|a, b| a.key_name.cmp(&b.key_name));
+        translated_json.sort_all_objects();
+    }
 
     fs::write(
         &target_file,
@@ -91,7 +119,11 @@ pub fn create(
     })
 }
 
-pub fn open(base_path: String, target_path: String) -> Result<Vec<TranslationEntry>, String> {
+pub fn open(
+    app: &tauri::AppHandle,
+    base_path: String,
+    target_path: String,
+) -> Result<Vec<TranslationEntry>, String> {
     let base = Path::new(&base_path);
     let target = Path::new(&target_path);
     #[cfg(debug_assertions)]
@@ -122,14 +154,17 @@ pub fn open(base_path: String, target_path: String) -> Result<Vec<TranslationEnt
     }
     let json_base = parse_json(&content_base).map_err(|e| e.to_string())?;
     let json_target = parse_json(&content_target).map_err(|e| e.to_string())?;
-    let mut base_map = HashMap::new();
+    let sort_keys = get_settings_as_bool(app, SettingKeyBool::SortKeys)?;
+
+    let mut base_map = Vec::new();
     let mut target_map = HashMap::new();
 
-    let mut keys: Vec<_> = base_map.keys().cloned().collect();
-    // keys.sort();
-
-    flatten_json(&json_base, String::new(), &mut base_map);
+    flatten_json_ordered(&json_base, String::new(), &mut base_map);
     flatten_json(&json_target, String::new(), &mut target_map);
+
+    if sort_keys {
+        base_map.sort_by(|a, b| a.0.cmp(&b.0));
+    }
 
     let mut entries = Vec::new();
     let mut line_number = 1;

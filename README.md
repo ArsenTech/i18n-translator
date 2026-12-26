@@ -186,6 +186,22 @@ Future releases will include automatic translation tools, transliteration, spell
 - [![Typescript][typescript-shield]][typescript-url]
 - [![Vite][vite-shield]][vite-url]
 - [![Rust][rust-shield]][rust-url]
+
+[tauri-shield]: https://img.shields.io/badge/Tauri-FFC131?style=for-the-badge&logo=Tauri&logoColor=white
+[tauri-url]: https://tauri.app/
+[react-shield]: https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB
+[react-url]: https://react.dev/
+[shadcn-shield]: https://img.shields.io/badge/shadcn%2Fui-000000?style=for-the-badge&logo=shadcnui&logoColor=white
+[shadcn-url]: https://ui.shadcn.com/
+[tailwind-shield]: https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white
+[tailwind-url]: https://tailwindcss.com/
+[typescript-shield]: https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white
+[typescript-url]: https://www.typescriptlang.org/
+[vite-shield]: https://img.shields.io/badge/Vite-B73BFE?style=for-the-badge&logo=vite&logoColor=FFD62E
+[vite-url]: https://vite.dev/
+[rust-shield]: https://img.shields.io/badge/Rust-000000?style=for-the-badge&logo=rust&logoColor=white
+[rust-url]: https://rust-lang.org/
+
 ### Download
 You can find the latest stable version of the I18N Translator right here
 
@@ -200,12 +216,18 @@ Full documentation is available here:
   - [FAQs](./docs/faq.md)
   - [Translation Guide](./docs/translation.md)
 
+[docs-url]: https://github.com/ArsenTech/i18n-translator/blob/main/docs/README.md
+
 ## Versioning
 This website follows [Semantic Versioning](https://semver.org/). You can view the full [Changelog][changelog-url] for details on each website version.
 
 ## Sponsors
 Check out our awesome sponsors! ❤️
 [![Sponsors List][sponsors-list]][sponsors-link]
+
+[sponsors-list]: https://raw.githubusercontent.com/ArsenTech/i18n-translator/main/public/sponsors/sponsors.svg
+[sponsors-link]: https://github.com/sponsors/ArsenTech
+[sponsors-badge]: https://img.shields.io/static/v1?label=Sponsor&message=%E2%9D%A4&logo=GitHub&color=%23fe8e86&style=for-the-badge
 
 ## Contributing
 Contributions are Always Welcome! Please read both [Code of Conduct][code-of-conduct-url] and [CONTRIBUTING.md][contributing-url] before contributing.
@@ -214,6 +236,9 @@ Contributions are Always Welcome! Please read both [Code of Conduct][code-of-con
 
 ## Star History
 [![Star History Chart][star-history-chart]][star-history-url]
+
+[star-history-chart]: https://api.star-history.com/svg?repos=ArsenTech/i18n-translator&type=Date
+[star-history-url]: https://api.star-history.com/svg?repos=ArsenTech/i18n-translator&type=Date
 
 ## License
 This project is distributed under the Apache-2.0 License. See [`LICENSE`][license-url] for more information.
@@ -231,54 +256,34 @@ This project is distributed under the Apache-2.0 License. See [`LICENSE`][licens
 > Patreon [ArsenTech][patreon-url] &nbsp;&middot;&nbsp;
 > [ArsenTech's Website][website-url]
 
-<!-- Markdown Links -->
-[star-history-chart]: https://api.star-history.com/svg?repos=ArsenTech/i18n-translator&type=Date
-[star-history-url]: https://api.star-history.com/svg?repos=ArsenTech/i18n-translator&type=Date
+<!-- Markdown Badges -->
 [contributors-shield]: https://img.shields.io/github/contributors/ArsenTech/i18n-translator.svg?style=for-the-badge&color=%2322b455
-[contributors-url]: https://github.com/ArsenTech/i18n-translator/graphs/contributors
-[top-contributors]: https://contrib.rocks/image?repo=ArsenTech/i18n-translator
 [forks-shield]: https://img.shields.io/github/forks/ArsenTech/i18n-translator.svg?style=for-the-badge&color=%2322b455
-[forks-url]: https://github.com/ArsenTech/i18n-translator/network/members
 [stars-shield]: https://img.shields.io/github/stars/ArsenTech/i18n-translator.svg?style=for-the-badge&color=%2322b455
-[stars-url]: https://github.com/ArsenTech/i18n-translator/stargazers
 [issues-shield]: https://img.shields.io/github/issues/ArsenTech/i18n-translator.svg?style=for-the-badge
-[issues-url]: https://github.com/ArsenTech/i18n-translator/issues
 [license-shield]: https://img.shields.io/github/license/ArsenTech/i18n-translator?color=%2322b455&style=for-the-badge
-[license-url]: https://github.com/ArsenTech/i18n-translator/blob/main/LICENSE
 [version-shield]: https://img.shields.io/github/package-json/v/ArsenTech/i18n-translator?style=for-the-badge
 [downloads-shield]: https://img.shields.io/github/downloads/ArsenTech/i18n-translator/total?style=for-the-badge&label=Total%20Downloads&color=%2322b455
-[downloads-url]:https://github.com/ArsenTech/i18n-translator/releases
 [status-shield]: https://img.shields.io/github/actions/workflow/status/ArsenTech/i18n-translator/build.yml?style=for-the-badge
-[status-url]: https://github.com/ArsenTech/i18n-translator/actions/workflows/build.yml
 [commits-since-shield]: https://img.shields.io/github/commits-since/ArsenTech/i18n-translator/latest?style=for-the-badge&color=%2322b455&label=Commits%20since%20latest%20version
 [created-at-shield]: https://img.shields.io/github/created-at/ArsenTech/i18n-translator?style=for-the-badge
 [repo-size-shield]: https://img.shields.io/github/repo-size/ArsenTech/i18n-translator?style=for-the-badge
 [download-shield]: https://img.shields.io/github/downloads/ArsenTech/i18n-translator/latest/total?style=for-the-badge&label=Download&color=%2322b455
+
+<!-- Markdown Links -->
+[contributors-url]: https://github.com/ArsenTech/i18n-translator/graphs/contributors
+[top-contributors]: https://contrib.rocks/image?repo=ArsenTech/i18n-translator
+[forks-url]: https://github.com/ArsenTech/i18n-translator/network/members
+[stars-url]: https://github.com/ArsenTech/i18n-translator/stargazers
+[issues-url]: https://github.com/ArsenTech/i18n-translator/issues
+[license-url]: https://github.com/ArsenTech/i18n-translator/blob/main/LICENSE
+[downloads-url]:https://github.com/ArsenTech/i18n-translator/releases
+[status-url]: https://github.com/ArsenTech/i18n-translator/actions/workflows/build.yml
 [download-url]: https://github.com/ArsenTech/i18n-translator/releases/latest
 [code-of-conduct-url]: https://github.com/ArsenTech/i18n-translator/blob/main/docs/CODE_OF_CONDUCT.md
 [contributing-url]: https://github.com/ArsenTech/i18n-translator/blob/main/docs/CONTRIBUTING.md
 [changelog-url]: https://github.com/ArsenTech/i18n-translator/blob/main/CHANGELOG.md
 [website-url]: https://arsentech-yt.vercel.app
-[docs-url]: https://github.com/ArsenTech/i18n-translator/blob/main/docs/README.md
-[sponsors-list]: https://raw.githubusercontent.com/ArsenTech/i18n-translator/main/public/sponsors/sponsors.svg
-[sponsors-link]: https://github.com/sponsors/ArsenTech
-[sponsors-badge]: https://img.shields.io/static/v1?label=Sponsor&message=%E2%9D%A4&logo=GitHub&color=%23fe8e86&style=for-the-badge
-
-<!-- Languages -->
-[tauri-shield]: https://img.shields.io/badge/Tauri-FFC131?style=for-the-badge&logo=Tauri&logoColor=white
-[tauri-url]: https://tauri.app/
-[react-shield]: https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB
-[react-url]: https://react.dev/
-[shadcn-shield]: https://img.shields.io/badge/shadcn%2Fui-000000?style=for-the-badge&logo=shadcnui&logoColor=white
-[shadcn-url]: https://ui.shadcn.com/
-[tailwind-shield]: https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white
-[tailwind-url]: https://tailwindcss.com/
-[typescript-shield]: https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white
-[typescript-url]: https://www.typescriptlang.org/
-[vite-shield]: https://img.shields.io/badge/Vite-B73BFE?style=for-the-badge&logo=vite&logoColor=FFD62E
-[vite-url]: https://vite.dev/
-[rust-shield]: https://img.shields.io/badge/Rust-000000?style=for-the-badge&logo=rust&logoColor=white
-[rust-url]: https://rust-lang.org/
 
 <!-- External Links -->
 [yt-shield]: https://img.shields.io/badge/ArsenTech%20-222222.svg?&style=for-the-badge&logo=YouTube&logoColor=%23FF0000

@@ -75,7 +75,7 @@ jobs:
         with:
           tagName: v__VERSION__
           releaseName: 'I18N Translator v__VERSION__'
-          prerelease: true
+          prerelease: false
           args: ${{ matrix.args }}
 
       - name: Test Build (PR / workflow_dispatch)
